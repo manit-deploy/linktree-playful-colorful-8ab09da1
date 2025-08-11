@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Playful Linktree</title>
+    <style>
+        :root {
+            --color1: #ffb347;
+            --color2: #ff5e62;
+            --color3: #7afcff;
+            --color4: #fff685;
+            --color5: #b967ff;
+            --bg: linear-gradient(135deg, var(--color1) 0%, var(--color2) 100%);
+            --link-bg: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+            --link-hover-bg: linear-gradient(90deg, var(--color5) 0%, var(--color2) 100%);
+            --shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            min-height: 100vh;
+            min-width: 100vw;
+            box-sizing: border-box;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+            overflow-x: hidden;
+        }
+        .container {
+            background: rgba(255,255,255,0.85);
+            border-radius: 2.5rem;
+            box-shadow: var(--shadow);
+            padding: 2.5rem 1.5rem 2rem 1.5rem;
+            max-width: 350px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: popIn 1s cubic-bezier(.68,-0.55,.27,1.55);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.7) rotate(-8deg); opacity: 0; }
+            70% { transform: scale(1.05) rotate(2deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: var(--link-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite alternate;
+        }
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+        .name {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #ff5e62;
+            letter-spacing: 1px;
+            margin-bottom: 0.2rem;
+            text-shadow: 1px 2px 0 #fff685;
+        }
+        .desc {
+            font-size: 1.05rem;
+            color: #444;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        .links {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            background: var(--link-bg);
+            color: #222;
+            font-size: 1.15rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 2rem;
+            padding: 1rem 0.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.4s cubic-bezier(.68,-0.55,.27,1.55), transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .link .icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s cubic-bezier(.68,-0.55,.27,1.55);
+        }
+        .link:hover {
+            background: var(--link-hover-bg);
+            color: #fff;
+            transform: scale(1.05) rotate(-2deg);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+        }
+        .link:hover .icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+        /* Fun confetti animation */
+        .confetti {
+            pointer-events: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 0;
+        }
+        @media (max-width: 500px) {
+            .container {
+                padding: 1.5rem 0.5rem 1.2rem 0.5rem;
+                max-width: 98vw;
+            }
+            .name { font-size: 1.2rem; }
+            .avatar { width: 70px; height: 70px; font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <canvas class="confetti"></canvas>
+    <main class="container">
+        <section class="profile">
+            <div class="avatar" aria-label="Avatar">😄</div>
+            <div class="name">Welcome!</div>
+            <div class="desc">My playful linktree page 🌈✨</div>
+        </section>
+        <nav class="links">
+            <a class="link" href="https://github.com/TECHINNNNNNNN/manit" target="_blank" rel="noopener noreferrer">
+                <span class="icon" aria-label="GitHub">💻</span>
+                <span>GitHub Project</span>
+            </a>
+        </nav>
+    </main>
+    <script>
+    // Fun confetti animation
+    const canvas = document.querySelector('.confetti');
+    const ctx = canvas.getContext('2d');
+    let confetti = [];
+    const colors = ['#ffb347','#ff5e62','#7afcff','#fff685','#b967ff','#ffb3c6','#faff70'];
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    function randomConfettiPiece() {
+        return {
+            x: Math.random() * canvas.width,
+            y: Math.random() * -canvas.height,
+            r: 6 + Math.random() * 8,
+            d: 2 + Math.random() * 2,
+            color: colors[Math.floor(Math.random()*colors.length)],
+            tilt: Math.random() * 10 - 5,
+            tiltAngle: 0,
+            tiltAngleIncremental: (Math.random() * 0.07) + 0.05
+        };
+    }
+    function createConfetti() {
+        confetti = [];
+        for(let i=0;i<40;i++) confetti.push(randomConfettiPiece());
+    }
+    function drawConfetti() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        confetti.forEach(c => {
+            ctx.beginPath();
+            ctx.lineWidth = c.r;
+            ctx.strokeStyle = c.color;
+            ctx.moveTo(c.x + c.tilt + c.r/2, c.y);
+            ctx.lineTo(c.x + c.tilt, c.y + c.r*2);
+            ctx.stroke();
+        });
+        updateConfetti();
+        requestAnimationFrame(drawConfetti);
+    }
+    function updateConfetti() {
+        confetti.forEach(c => {
+            c.y += c.d;
+            c.tiltAngle += c.tiltAngleIncremental;
+            c.tilt = Math.sin(c.tiltAngle) * 10;
+            if(c.y > canvas.height + 20) {
+                c.x = Math.random() * canvas.width;
+                c.y = -10;
+                c.tilt = Math.random() * 10 - 5;
+            }
+        });
+    }
+    createConfetti();
+    drawConfetti();
+    </script>
+</body>
+</html>
